@@ -86,10 +86,7 @@ function GateContent() {
 
           {mode === "signup" && (
             <div className="text-center mb-6">
-              <div className="inline-flex items-center gap-2 bg-yellow-500/10 border border-yellow-500/20 rounded-full px-4 py-2 mb-2">
-                <span className="text-yellow-400 text-sm font-medium">先着30名 永久無料</span>
-              </div>
-              <p className="text-gray-400 text-sm">31名目以降は月額 <span className="gold-text font-bold">¥980</span></p>
+              <p className="text-gray-400 text-sm">月額 <span className="gold-text font-bold">¥980</span>（税込）・いつでも解約できます</p>
             </div>
           )}
 

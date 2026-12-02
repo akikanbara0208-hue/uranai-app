@@ -84,9 +84,9 @@ export default async function AdminPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
           <Stat label="総登録者" value={`${users.length}人`} />
           <Stat
-            label="無料枠"
-            value={`${freeCount} / ${FREE_LIMIT}`}
-            sub={`残り${Math.max(0, FREE_LIMIT - freeCount)}枠`}
+            label="無料会員"
+            value={`${freeCount}人`}
+            sub={FREE_LIMIT > 0 ? `残り${Math.max(0, FREE_LIMIT - freeCount)}枠` : "新規の無料受付は終了"}
           />
           <Stat label="有料会員" value={`${paidCount}人`} />
           <Stat label="月間売上(MRR)" value={`¥${mrr.toLocaleString()}`} />

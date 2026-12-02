@@ -22,7 +22,7 @@ const notoSansRunic = Noto_Sans_Runic({
 
 export const metadata: Metadata = {
   title: `世界の占い堂 - ${FORTUNES.length}種類の占いで運命を読み解く`,
-  description: "タロット、西洋占星術、四柱推命、数秘術、易経、ルーン、おみくじ…世界中の占いが一堂に。完全無料で運命を占います。",
+  description: "タロット、西洋占星術、四柱推命、数秘術、易経、ルーン、おみくじ…世界中の占いが一堂に。世界中の占いで運命を読み解きます。",
 };
 
 export default function RootLayout({

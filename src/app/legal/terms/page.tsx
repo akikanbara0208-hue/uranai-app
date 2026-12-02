@@ -14,7 +14,7 @@ export default function TermsPage() {
           </section>
           <section>
             <h2 className="text-base font-bold gold-text mb-3">第2条（会員登録）</h2>
-            <p>メールアドレスを登録することで会員となります。先着30名は永久無料プランが適用されます。31名目以降は月額¥980（税込）の有料プランへの加入が必要です。</p>
+            <p>メールアドレスを登録することで会員となります。本サービスのご利用には月額¥980（税込）の有料プランへの加入が必要です。なお、2026年12月3日までに無料プランで登録された会員は、引き続き無料プランでご利用いただけます。</p>
           </section>
           <section>
             <h2 className="text-base font-bold gold-text mb-3">第3条（料金・決済）</h2>
