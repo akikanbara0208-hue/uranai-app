@@ -6,6 +6,8 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { FORTUNES } from "@/lib/fortunes";
 import { FortuneResult } from "@/lib/types";
+import { RelatedAppPanel } from "@/components/RelatedApp";
+import { RELATED_APP } from "@/lib/sisterApps";
 import { buildShareText, buildXShareUrl, buildThreadsShareUrl } from "@/lib/shareText";
 
 // ── 既存占い ──
@@ -1326,6 +1328,8 @@ export default function FortunePage() {
         <div id="result">
           {result && <ResultDisplay result={result} question={lastQuestion} fortuneId={id} shareName={lastName} privateQuestion={lastPrivateQuestion} />}
         </div>
+
+        {result && RELATED_APP[id] && <RelatedAppPanel appId={RELATED_APP[id].app} lead={RELATED_APP[id].lead} />}
 
         {result && (
           <div className="mt-8 flex flex-col gap-3">
