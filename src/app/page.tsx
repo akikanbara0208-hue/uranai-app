@@ -6,9 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { FORTUNES, FORTUNE_CATEGORIES } from "@/lib/fortunes";
 import { FINDER_TOPICS } from "@/lib/fortuneFinder";
 import { Fortune } from "@/lib/types";
-import SideColumn, { RecommendedApps, SectionTitle } from "@/components/SideColumn";
-import { RelatedAppStrip } from "@/components/RelatedApp";
-import { CATEGORY_APP } from "@/lib/sisterApps";
+import SideColumn from "@/components/SideColumn";
 
 function BillingNotice() {
   const params = useSearchParams();
@@ -108,7 +106,7 @@ export default function Home() {
       <main className="flex-1 min-w-0">
         <details className="lg:hidden mb-8 rounded-lg border border-yellow-500/30 bg-white/60">
           <summary className="cursor-pointer px-4 py-2.5 text-sm gold-text font-bold">メニュー</summary>
-          <SideColumn isAdmin={isAdmin} showApps={false} className="px-4 pb-4 pt-2" />
+          <SideColumn isAdmin={isAdmin} className="px-4 pb-4 pt-2" />
         </details>
         <div className="mb-12 text-center">
           <label htmlFor="fortune-topic" className="block text-lg font-bold gold-text mb-3">
@@ -126,11 +124,6 @@ export default function Home() {
             ))}
           </select>
         </div>
-
-        <section className="lg:hidden mb-10">
-          <SectionTitle>こちらもおすすめ</SectionTitle>
-          <RecommendedApps />
-        </section>
 
         {topic && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -160,7 +153,6 @@ export default function Home() {
                   <FortuneCard key={fortune.id} fortune={fortune} />
                 ))}
               </div>
-              {CATEGORY_APP[catKey] && <RelatedAppStrip appId={CATEGORY_APP[catKey].app} lead={CATEGORY_APP[catKey].lead} />}
             </section>
           );
         })}
