@@ -63,28 +63,6 @@ export default function Home() {
   return (
     <div className="mystical-bg">
       <header className="relative text-center py-16 px-4 overflow-hidden">
-        <div className="absolute top-4 right-4 z-20 flex items-center gap-2">
-          {isAdmin && (
-            <Link
-              href="/admin"
-              className="text-xs text-yellow-400 border border-yellow-500/40 rounded-full px-4 py-1.5 hover:bg-yellow-500/10 transition"
-            >
-              管理
-            </Link>
-          )}
-          <a
-            href="/api/billing-portal"
-            className="text-xs text-gray-400 border border-white/10 rounded-full px-4 py-1.5 hover:text-yellow-400 hover:border-yellow-500/40 transition"
-          >
-            お支払い・解約
-          </a>
-          <a
-            href="/api/logout"
-            className="text-xs text-gray-400 border border-white/10 rounded-full px-4 py-1.5 hover:text-yellow-400 hover:border-yellow-500/40 transition"
-          >
-            ログアウト
-          </a>
-        </div>
         <div className="absolute inset-0 pointer-events-none select-none">
           {["✦", "✧", "★", "✦", "✧", "☆", "✦", "✧", "★"].map((s, i) => (
             <span
@@ -124,8 +102,12 @@ export default function Home() {
       </Suspense>
 
       <div className="max-w-7xl mx-auto px-4 pb-20 flex flex-col lg:flex-row lg:items-start gap-10 lg:gap-8">
-      <SideColumn className="order-last lg:order-first w-full max-w-sm mx-auto lg:mx-0 lg:w-48 shrink-0 border-t border-yellow-500/20 pt-8 lg:border-t-0 lg:pt-0 lg:border-r lg:pr-6 lg:self-stretch" />
+      <SideColumn isAdmin={isAdmin} className="hidden lg:block w-48 shrink-0 self-stretch border-r border-yellow-500/20 pr-6" />
       <main className="flex-1 min-w-0">
+        <details className="lg:hidden mb-8 rounded-lg border border-yellow-500/30 bg-white/60">
+          <summary className="cursor-pointer px-4 py-2.5 text-sm gold-text font-bold">メニュー</summary>
+          <SideColumn isAdmin={isAdmin} className="px-4 pb-4 pt-2" />
+        </details>
         <div className="mb-12 text-center">
           <label htmlFor="fortune-topic" className="block text-lg font-bold gold-text mb-3">
             何を知りたいですか？

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE_NOTICES, type SiteNotice } from "@/lib/siteNotices";
 
-// トップの左欄。占いの一覧とは線で仕切り、「お知らせ」「こちらもおすすめ」を見出し付きで並べる
+// トップの左欄。占いの一覧とは線で仕切り、「お知らせ」「こちらもおすすめ」「アカウント」を見出し付きで並べる
 const APPS = [
   {
     name: "星のカルテ",
@@ -44,9 +44,20 @@ function NoticeItem({ notice }: { notice: SiteNotice }) {
   );
 }
 
-export default function SideColumn({ className = "", notices = SITE_NOTICES }: { className?: string; notices?: SiteNotice[] }) {
+const linkRow = "block py-2 text-xs text-gray-600 hover:text-yellow-600 transition border-b border-yellow-500/10 last:border-b-0";
+
+export default function SideColumn({
+  className = "",
+  notices = SITE_NOTICES,
+  isAdmin = false,
+}: {
+  className?: string;
+  notices?: SiteNotice[];
+  isAdmin?: boolean;
+}) {
   return (
-    <aside className={`space-y-8 ${className}`}>
+    <aside className={className}>
+      <div className="space-y-8 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
       {notices.length > 0 && (
         <section>
           <SectionTitle>お知らせ</SectionTitle>
@@ -82,6 +93,18 @@ export default function SideColumn({ className = "", notices = SITE_NOTICES }: {
           ))}
         </div>
       </section>
+
+      <section>
+        <SectionTitle>アカウント</SectionTitle>
+        <nav className="-mt-2">
+          {isAdmin && (
+            <Link href="/admin" className={linkRow}>管理</Link>
+          )}
+          <a href="/api/billing-portal" className={linkRow}>お支払い・解約</a>
+          <a href="/api/logout" className={linkRow}>ログアウト</a>
+        </nav>
+      </section>
+      </div>
     </aside>
   );
 }
