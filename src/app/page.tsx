@@ -124,7 +124,7 @@ export default function Home() {
       </Suspense>
 
       <div className="max-w-7xl mx-auto px-4 pb-20 flex flex-col lg:flex-row lg:items-start gap-10 lg:gap-8">
-      <RecommendedApps className="order-last lg:order-first w-full max-w-sm mx-auto lg:mx-0 lg:w-48 shrink-0" />
+      <RecommendedApps className="order-last lg:order-first w-full max-w-sm mx-auto lg:mx-0 lg:w-44 shrink-0" />
       <main className="flex-1 min-w-0">
         <div className="mb-12 text-center">
           <label htmlFor="fortune-topic" className="block text-lg font-bold gold-text mb-3">
