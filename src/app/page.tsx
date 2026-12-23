@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { FORTUNES, FORTUNE_CATEGORIES } from "@/lib/fortunes";
 import { FINDER_TOPICS } from "@/lib/fortuneFinder";
 import { Fortune } from "@/lib/types";
+import RecommendedApps from "@/components/RecommendedApps";
 
 function BillingNotice() {
   const params = useSearchParams();
@@ -122,7 +123,9 @@ export default function Home() {
         <BillingNotice />
       </Suspense>
 
-      <main className="max-w-6xl mx-auto px-4 pb-20">
+      <div className="max-w-7xl mx-auto px-4 pb-20 flex flex-col lg:flex-row lg:items-start gap-10 lg:gap-8">
+      <RecommendedApps className="order-last lg:order-first w-full lg:w-56 shrink-0" />
+      <main className="flex-1 min-w-0">
         <div className="mb-12 text-center">
           <label htmlFor="fortune-topic" className="block text-lg font-bold gold-text mb-3">
             何を知りたいですか？
@@ -172,6 +175,7 @@ export default function Home() {
           );
         })}
       </main>
+      </div>
 
       <footer className="text-center py-8 text-gray-600 text-sm border-t border-white/5 space-y-3">
         <p>世界の占い堂 — 娯楽・自己探求のためのコンテンツです</p>
