@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { FORTUNES, FORTUNE_CATEGORIES } from "@/lib/fortunes";
 import { FINDER_TOPICS } from "@/lib/fortuneFinder";
 import { Fortune } from "@/lib/types";
-import RecommendedApps from "@/components/RecommendedApps";
+import SideColumn from "@/components/SideColumn";
 
 function BillingNotice() {
   const params = useSearchParams();
@@ -124,7 +124,7 @@ export default function Home() {
       </Suspense>
 
       <div className="max-w-7xl mx-auto px-4 pb-20 flex flex-col lg:flex-row lg:items-start gap-10 lg:gap-8">
-      <RecommendedApps className="order-last lg:order-first w-full max-w-sm mx-auto lg:mx-0 lg:w-44 shrink-0" />
+      <SideColumn className="order-last lg:order-first w-full max-w-sm mx-auto lg:mx-0 lg:w-48 shrink-0 border-t border-yellow-500/20 pt-8 lg:border-t-0 lg:pt-0 lg:border-r lg:pr-6 lg:self-stretch" />
       <main className="flex-1 min-w-0">
         <div className="mb-12 text-center">
           <label htmlFor="fortune-topic" className="block text-lg font-bold gold-text mb-3">
